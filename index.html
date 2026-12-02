@@ -149,14 +149,14 @@ footer{max-width:640px;margin:0 auto;padding:0 20px 36px;color:#4b5a78;font-size
 
 <section id="closed" hidden>
 <h2>The pilot is full</h2>
-<p>All 20 places are taken or the sign-up window has closed. Add your details and we'll tell you if a place opens up.</p>
+<p>All <span id="tot">21</span> places are taken or the sign-up window has closed. Add your details and we'll tell you if a place opens up.</p>
 <button type="button" id="b3">Join the waitlist</button>
 </section>
 
 </div></div></main>
 <footer>Version <span id="ver"></span></footer>
 <script>
-const VERSION="1.6.0",RELEASED="3 Dec 2026";document.getElementById("ver").textContent=VERSION+" · "+RELEASED;
+const VERSION="1.7.0",RELEASED="3 Dec 2026";document.getElementById("ver").textContent=VERSION+" · "+RELEASED;
 const AREAS=[["Inclusive business","People hired, paid or served"],["Community giving","Donations, volunteering, pro bono"],["Good jobs and skills","Fair employment and training"],["Carbon measured and reduced","A verified footprint and cuts"],["Waste and circularity","Less packaging, repair, reuse, recycling"],["Certified products","FSC, Singapore Green Label and similar"],["Not sure yet","We'll help you choose"]];
 const $=i=>document.getElementById(i);
 const fs=document.querySelector(".areas");
@@ -165,14 +165,14 @@ AREAS.forEach(([n,d])=>{const l=document.createElement("label");l.className="are
 function areaPlaces(j){if(!j||!j.areas)return;const flex=j.flexAuto&&j.flexLeft>0;
  fs.querySelectorAll("label.area").forEach(l=>{const n=l.querySelector("input").value,em=l.querySelector("em"),a=j.areas.find(x=>x.name===n);em.className="";
   if(a){if(a.left>0)em.textContent=`${a.left} of ${a.cap} places left`;else if(flex)em.textContent="Area full: a shared place is still open";else{em.textContent="Full: you'll join the waitlist";em.className="full"}}
-  else em.textContent=flex?"Takes one of the shared places":"No shared places left: you'll join the waitlist"})}
+  else em.textContent=flex?"Takes one of the shared places":"We'll help you choose an area"})}
 let state={uen:"",accountId:"",found:null,open:true,fallback:null,edit:null};
 const WA=t=>"https://wa.me/6587528845?text="+encodeURIComponent(t);
 const show=id=>["s1","sPick","sIn","s1b","s2","sE","done","closed"].forEach(s=>$(s).hidden=s!==id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function dots(left,total){total=total||20;const d=$("dots");d.innerHTML="";for(let i=0;i<total;i++){const e=document.createElement("i");if(i<total-left)e.className="on";d.appendChild(e)}$("count").textContent=left>0?`${left} places left`:"All places taken"}
 async function api(u,o){const r=await fetch(u,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"Something went wrong."),{status:r.status});return j}
-api("/api/lookup").then(j=>{dots(j.placesLeft,j.total);areaPlaces(j);state.open=j.open;if(!j.open)show("closed")}).catch(()=>{});
+api("/api/lookup").then(j=>{dots(j.placesLeft,j.total);if(j.total)$("tot").textContent=j.total;areaPlaces(j);state.open=j.open;if(!j.open)show("closed")}).catch(()=>{});
 $("f1").addEventListener("submit",async e=>{e.preventDefault();$("e1").textContent="";
  const u=$("uen").value.trim(),m=$("mob").value.trim();
  const uOk=u.replace(/[^0-9a-z]/gi,"").length>=6,mOk=m.replace(/\D/g,"").length>=8;
@@ -206,6 +206,7 @@ $("f2").addEventListener("submit",async e=>{e.preventDefault();$("e2").textConte
  const j=await api("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uen:state.uen,accountId:state.accountId,area,areas:[area],claim:$("claim").value,confirmerName:$("cname").value,confirmerEmail:$("cemail").value,consent:true,website:$("website").value,...(state.edit?{edit:true,email:state.edit.email}:{}),...(state.found?{}:state.fallback)})});
  if(j.edited){$("dt").textContent="Changes saved";$("dp").textContent="Your sign-up has been updated."}
  else if(j.status==="Waitlist"){$("dt").textContent="You're on the waitlist";$("dp").textContent=`The places in ${j.area} are taken. We'll be in touch if one opens up.`}
+ else if(j.unsure){$("dt").textContent="Thank you, we have your sign-up";$("dp").textContent="We'll be in touch to help you choose the right area for your claim. Your place is confirmed once we have agreed it with you."}
  else if(j.status==="Needs review"){$("dt").textContent="Thank you, we have your details";$("dp").textContent="We'll check your details against our membership records and confirm by email. For a faster reply, WhatsApp Jessie on +65 8752 8845."}
  else{$("dt").textContent="You're in";$("dp").textContent="Your place is confirmed. We have sent a confirmation email for your records."}
  show("done")}catch(err){$("e2").textContent=err.message}finally{$("b2").disabled=false}});

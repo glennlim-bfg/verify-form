@@ -46,7 +46,9 @@ exports.handler = async (event) => {
       if (mob && !validMobile(mob)) return json(400, { error: "Check the mobile number." });
     }
     const place = new Date() <= CLOSES ? placeFor(area, alloc) : null;
-    const status = !acc ? "Needs review" : place ? "Confirmed" : "Waitlist";
+    // "Not sure yet" with no flex place: our team helps choose an area by hand, without using a place.
+    const unsure = !!acc && !place && area === "Not sure yet" && new Date() <= CLOSES;
+    const status = !acc || unsure ? "Needs review" : place ? "Confirmed" : "Waitlist";
     const fields = {
       [S.uen]: uen || (acc && acc.fields[F.uen]) || "", [S.areas]: areas, [S.claim]: claim, [S.consent]: true, [S.status]: status,
       [S.source]: "Form", [S.submitted]: new Date().toISOString(),
@@ -56,6 +58,6 @@ exports.handler = async (event) => {
     if (cName) fields[S.cName] = cName;
     if (cEmail) fields[S.cEmail] = cEmail;
     const rec = await at(SIGNUPS, { method: "POST", body: JSON.stringify({ fields, typecast: true }) });
-    return json(200, { ok: true, status, place, area, matched: !!acc, id: rec.id });
+    return json(200, { ok: true, status, place, area, unsure, matched: !!acc, id: rec.id });
   } catch (e) { console.error(e); return json(500, { error: "Something went wrong. Please try again." }); }
 };

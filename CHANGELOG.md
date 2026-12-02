@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 (3 Dec 2026)
+- 21 places: the 2 flex places are replaced by an extra place in each "people" area. Inclusive business, Good jobs and skills and Community giving now have 4 places each; Carbon, Waste and Certified products keep 3 each.
+- "Not sure yet" is saved as Needs review (no place used) and the member is told we'll help them choose an area.
+- The "pilot is full" message shows the real total.
+- Netlify skips the deploy when a push changes only .md files (each production deploy costs 15 credits).
+
 ## 1.6.0 (3 Dec 2026)
 - Places are now capped by claim area for a good mix: 3 in each of the six areas, plus 2 flex places (20 in total). Edit CAPS, FLEX and FLEX_AUTO in netlify/functions/_shared.js.
 - Members choose one main area (was: one or more). Each area shows how many places are left.

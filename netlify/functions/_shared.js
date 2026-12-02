@@ -22,12 +22,12 @@ const C = { account: "fld0SELSISKfKoRVT", company: "fldYggVuwzyzVoKtg", status: 
 // Only current members can sign up. Everything except Expired and Offline counts as current.
 const ELIGIBLE = new Set(["Active", "New", "Secondary", "At Risk"]);
 const isEligible = (acc) => ELIGIBLE.has(acc.fields ? acc.fields[F.status] : acc.status);
-// Places by claim area, for a good mix: 3 in each of the six areas, plus 2 flex places (20 in total).
+// Places by claim area, for a good mix (21 in total): 4 in each "people" area, 3 in each planet and product area.
 const CAPS = {
-  "Inclusive business": 3, "Good jobs and skills": 3, "Community giving": 3,
+  "Inclusive business": 4, "Good jobs and skills": 4, "Community giving": 4,
   "Carbon measured and reduced": 3, "Waste and circularity": 3, "Certified products": 3,
 };
-const FLEX = 2;
+const FLEX = 0; // flex places taken by full areas or "Not sure yet"; 0 since 3 Dec 2026 (moved to the people areas)
 // true: once an area is full, the next sign-up takes a flex place automatically (first come, first served).
 // false: full areas go to the waitlist, and the team gives out the flex places by hand.
 const FLEX_AUTO = true;
