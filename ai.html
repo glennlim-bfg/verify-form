@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building Your Executive Assistant: member registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2083A8;--mist:#C5E4EF;--orange:#EB7C30;--off:#F5F5EF;--navy:#13254B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--off);color:var(--navy);font:18px/1.5 "Nunito Sans",system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:36px 20px 40px}
+.wrap{max-width:640px;margin:0 auto}
+header a{display:inline-block}
+header img{height:56px;background:var(--off);padding:8px 14px;border-radius:10px;display:block;margin-bottom:24px}
+h1{font:500 38px/1.15 Oswald,sans-serif;margin:0 0 10px}
+header p{margin:0;font-size:20px;color:var(--mist)}
+main{padding:28px 20px 60px}
+.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(19,37,75,.12)}
+.seats{margin-top:14px;font-weight:800;color:#fff}
+.facts{background:var(--mist);border-radius:12px;padding:16px 18px;margin-bottom:24px}
+.facts b{font-size:20px}
+.facts s{color:#4b5a78}
+label{display:block;font-weight:800;margin:20px 0 6px}
+.hint{font-weight:400;color:#4b5a78;font-size:16px;margin:0 0 8px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;padding:12px 14px;border:2px solid #cfd8e3;border-radius:10px;background:#fff;color:var(--navy)}
+input:focus,button:focus-visible,a.btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--blue)}
+button,a.btn{display:inline-block;font:800 18px "Nunito Sans";background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px 30px;cursor:pointer;margin-top:24px;text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+.err{color:#b3261e;font-weight:600;margin-top:14px;min-height:1em}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:16px}
+.consent input{margin-top:5px;accent-color:var(--blue);width:18px;height:18px}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+h2{font:500 30px Oswald,sans-serif;margin:0 0 8px}
+footer{max-width:640px;margin:0 auto;padding:0 20px 36px;color:#4b5a78;font-size:14px}
+.tag{font-style:italic;color:var(--blue);margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="/ai" aria-label="Brands For Good, back to start"><img src="logo.png" alt="Brands For Good"></a>
+<h1>Building Your Executive Assistant</h1>
+<p>Special offer for Brands For Good members.</p>
+<div class="seats" id="seats" aria-live="polite"></div>
+</div></header>
+<main><div class="wrap"><div class="card">
+
+<section id="s1">
+<div class="facts">
+<b>Friday, 11 December 2026, 9.30am to 5.30pm</b><br>
+Usual price <s>S$488 nett</s> · Member price <b>S$439.20 nett</b> (10% off)<br>
+Bring a laptop. Requires Claude Pro or ChatGPT Plus. Subscription costs are separate.
+</div>
+<form id="f" novalidate>
+<label for="name">Your name</label><input id="name" type="text" autocomplete="name" maxlength="120">
+<label for="company">Company</label><input id="company" type="text" autocomplete="organization" maxlength="120">
+<label for="email">Email</label>
+<p class="hint">Use the email we have for you, so we can match your membership.</p>
+<input id="email" type="email" autocomplete="email" maxlength="160">
+<label for="mobile">Mobile number</label><input id="mobile" type="tel" autocomplete="tel" maxlength="30">
+<input class="hp" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="consent"><input id="consent" type="checkbox"><span>I agree that Brands For Good may share these details with the course provider so they can confirm my place and arrange payment.</span></label>
+<div class="err" id="err" role="alert"></div>
+<button id="go">Register</button>
+</form>
+</section>
+
+<section id="full" hidden>
+<h2>All 20 seats are taken</h2>
+<p>Thank you for your interest. This course is limited to 20 seats and is now full.</p>
+<p class="tag">Do Good For Good</p>
+</section>
+
+<section id="done" hidden>
+<h2>You're registered</h2>
+<p>Your seat is held. We have sent a confirmation email to <b id="to"></b>.</p>
+<p class="tag">Do Good For Good</p>
+</section>
+
+</div></div></main>
+<footer>Version <span id="ver"></span></footer>
+<script>
+const VERSION="1.4.0",RELEASED="25 Nov 2026";document.getElementById("ver").textContent=VERSION+" · "+RELEASED;
+const $=id=>document.getElementById(id);
+function showFull(){$("s1").hidden=true;$("full").hidden=false;$("seats").textContent="Fully booked";}
+fetch("/api/ai-signup").then(r=>r.json()).then(j=>{
+  if(j.full){showFull();return;}
+  $("seats").textContent=j.seatsLeft+" of "+j.seats+" seats left";
+}).catch(()=>{});
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $("err").textContent="";$("go").disabled=true;
+  const body={name:$("name").value,company:$("company").value,email:$("email").value,mobile:$("mobile").value,consent:$("consent").checked,website:$("website").value};
+  try{
+    const r=await fetch("/api/ai-signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(r.status===409&&j.full){showFull();return;}
+    if(!r.ok){$("err").textContent=j.error||"Something went wrong.";$("go").disabled=false;return;}
+    $("to").textContent=body.email.trim();
+    $("s1").hidden=true;$("done").hidden=false;
+  }catch(err){$("err").textContent="Could not reach the server. Please try again.";$("go").disabled=false;}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Brands For Good Verified: sign-up form
+
+Netlify project. Static page (index.html) plus two functions (lookup, submit) that talk to Airtable.
+
+## Deploy
+1. Netlify > Add new site > Deploy manually > drag this folder in (or connect a repo).
+2. Site settings > Environment variables > add AIRTABLE_TOKEN
+   (Airtable personal access token for base "Brands For Good Members"; scopes: data.records:read and data.records:write).
+3. Redeploy so the functions pick up the token.
+4. Point bfg.sg/verify at the Netlify URL (redirect, or custom domain).
+
+## Rules in the code
+- 20 places: 3 per claim area plus 2 flex, closes 10 December 2026 23:59 SGT (edit CAPS / FLEX / FLEX_AUTO / CLOSES in netlify/functions/_shared.js).
+- Active members only: eligible Status = Active, New, Secondary or At Risk (ELIGIBLE in _shared.js). Expired and Offline are turned away with a rejoin prompt.
+- Match found: row saved as Confirmed if its area (or a flex place) has room, otherwise Waitlist. Not found: row saved as Needs review, which does not use a place.
+- One sign-up per account. Public lookup shows only company, brand and a masked email.
+Version: see CHANGELOG.md (also shown in the page footer; edit VERSION in index.html).

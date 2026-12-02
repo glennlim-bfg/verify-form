@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brands For Good Verified: pilot sign-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2083A8;--mist:#C5E4EF;--orange:#EB7C30;--off:#F5F5EF;--navy:#13254B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--off);color:var(--navy);font:18px/1.5 "Nunito Sans",system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:36px 20px 40px}
+.wrap{max-width:640px;margin:0 auto}
+header a{display:inline-block}
+header img{height:56px;background:var(--off);padding:8px 14px;border-radius:10px;display:block;margin-bottom:24px}
+h1{font:500 38px/1.15 Oswald,sans-serif;margin:0 0 10px}
+header p{margin:0;font-size:20px;color:var(--mist)}
+.places{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.places i{width:18px;height:18px;border-radius:50%;background:var(--mist);opacity:.9}
+.places i.on{background:var(--orange);opacity:1}
+.members{margin-top:10px!important;font-weight:800;color:#fff!important;font-size:18px!important}
+.count{margin-top:10px;font-weight:800;color:#fff}
+main{padding:28px 20px 60px}
+.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(19,37,75,.12)}
+label,legend{display:block;font-weight:800;margin:22px 0 6px;padding:0}
+label:first-child{margin-top:0}
+.hint{font-weight:400;color:#4b5a78;font-size:16px;margin:0 0 8px}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid #cfd8e3;border-radius:10px;background:#fff;color:var(--navy)}
+input:focus,textarea:focus,button:focus-visible,.area:focus-within{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--blue)}
+textarea{min-height:92px;resize:vertical}
+button{font:800 18px "Nunito Sans";background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px 30px;cursor:pointer;margin-top:24px}
+button.sec{background:none;color:var(--blue);padding:14px 8px}
+button:disabled{opacity:.5;cursor:default}
+.areas{display:grid;gap:8px;border:0;padding:0;margin:0}
+.area{display:flex;gap:12px;align-items:flex-start;border:2px solid #cfd8e3;border-radius:10px;padding:10px 14px;cursor:pointer}
+.area input{margin-top:6px;accent-color:var(--blue);width:18px;height:18px}
+.area span small{display:block;color:#4b5a78;font-size:15px}
+.area em{display:inline-block;font-style:normal;font-size:14px;font-weight:800;color:var(--blue);margin-top:2px}
+.area em.full{color:#b3261e}
+.found{background:var(--mist);border-radius:12px;padding:16px 18px;margin-top:18px}
+.found b{font-size:20px}
+.err{color:#b3261e;font-weight:600;margin-top:14px;min-height:1em}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:16px}
+.consent input{margin-top:5px;accent-color:var(--blue);width:18px;height:18px}
+.hp{position:absolute;left:-9999px}
+.or{display:flex;align-items:center;gap:12px;margin:22px 0 0;color:#4b5a78;font-weight:800;font-size:15px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#cfd8e3}
+a.wa{display:inline-block;background:#25D366;color:#073b1c;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 26px;margin-top:20px}
+a.wa:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+input[type=tel]{width:100%;font:inherit;padding:12px 14px;border:2px solid #cfd8e3;border-radius:10px;background:#fff;color:var(--navy)}
+input[type=tel]:focus{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--blue)}
+[hidden]{display:none!important}
+h2{font:500 30px Oswald,sans-serif;margin:0 0 8px}
+footer{max-width:640px;margin:0 auto;padding:0 20px 36px;color:#4b5a78;font-size:14px}
+.tag{font-family:"Nunito Sans";font-style:italic;color:var(--blue);margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="/" aria-label="Brands For Good, back to start"><img src="logo.png" alt="Brands For Good"></a>
+<h1>Brands For Good Verified</h1>
+<p>Pilot sign-up. Two minutes, and we already know the rest.</p>
+<p class="members">For active Brands For Good members only.</p>
+<div class="places" id="dots" aria-hidden="true"></div>
+<div class="count" id="count"></div>
+</div></header>
+<main><div class="wrap"><div class="card">
+
+<section id="s1">
+<form id="f1" novalidate>
+<label for="uen">Your Business Registration Number (e.g. ACRA UEN)</label>
+<p class="hint">For example 201912345A. We use it to find your membership.</p>
+<input id="uen" type="text" autocomplete="off" inputmode="text" maxlength="16">
+<div class="or" aria-hidden="true">or</div>
+<label for="mob">Mobile number we have on file</label>
+<p class="hint">Don't remember your UEN? Use the mobile number you gave Brands For Good.</p>
+<input id="mob" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="9123 4567">
+<div class="err" id="e1" role="alert"></div>
+<button id="b1">Find my membership</button>
+</form>
+</section>
+
+<section id="sPick" hidden>
+<h2>Which company are you signing up?</h2>
+<p>Your number is linked to more than one member account.</p>
+<div id="picks"></div>
+<button type="button" class="sec" id="backPick">Try another number</button>
+</section>
+
+<section id="sIn" hidden>
+<h2>Welcome back, <span id="inCo"></span></h2>
+<p>The Verified pilot is for active Brands For Good members, and your membership has ended. We'd love to have you back.</p>
+<p><a class="wa" href="https://bfg.sg/join">Rejoin at bfg.sg/join</a></p>
+<p>Or message Jessie and we'll help you rejoin.</p>
+<p><a class="wa" id="waIn" href="#" target="_blank" rel="noopener">WhatsApp Jessie</a></p>
+<button type="button" class="sec" id="backIn">Try another number</button>
+</section>
+
+<section id="s1b" hidden>
+<h2>We couldn't find your membership</h2>
+<p>The Verified pilot is for active members. The quickest fix is to message Jessie.</p>
+<p><a class="wa" id="waNf" href="#" target="_blank" rel="noopener">WhatsApp Jessie</a></p>
+<p style="margin-top:28px">Prefer to leave your details? Our team will check them by hand and get back to you.</p>
+<label for="cn">Company name</label><input id="cn" type="text" maxlength="120">
+<label for="ce">Your email</label><input id="ce" type="email" maxlength="160">
+<label for="cm">Your mobile (optional)</label><input id="cm" type="tel" maxlength="20">
+<button type="button" id="b1b">Continue</button>
+<button type="button" class="sec" id="back1">Try another number</button>
+</section>
+
+<section id="s2" hidden>
+<form id="f2" novalidate>
+<div class="found" id="found"></div>
+<fieldset class="areas" style="margin-top:22px"><legend>Which area is your claim in?</legend>
+<p class="hint">Choose one. Places are limited in each area so the pilot has a good mix.</p>
+</fieldset>
+<label for="claim">Your claim, in one line</label>
+<p class="hint">For example: "Donated 3,000 meals to families in need in 2026."</p>
+<textarea id="claim" maxlength="400"></textarea>
+<label for="cname">Who could confirm it? (optional)</label>
+<p class="hint">A partner, charity or customer who can reply to us. Name and email.</p>
+<input id="cname" type="text" placeholder="Name" maxlength="120" style="margin-bottom:8px">
+<input id="cemail" type="email" placeholder="Email" maxlength="160">
+<input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="consent"><input type="checkbox" id="consent"><span>I agree that Brands For Good may use these details to run the Verified pilot and contact me about it.</span></label>
+<div class="err" id="e2" role="alert"></div>
+<button id="b2">Sign up</button>
+<button type="button" class="sec" id="back2">Not my company</button>
+</form>
+</section>
+
+<section id="sE" hidden>
+<form id="fE" novalidate>
+<h2>You've already signed up</h2>
+<p>To edit your sign-up, enter the email we have on file for your company<span id="meHint"></span>.</p>
+<label for="ee">Email on file</label>
+<input id="ee" type="email" maxlength="160" autocomplete="email">
+<div class="err" id="eE" role="alert"></div>
+<button id="bE">Edit my sign-up</button>
+<button type="button" class="sec" id="backE">Back</button>
+</form>
+</section>
+
+<section id="done" hidden>
+<h2 id="dt"></h2><p id="dp"></p>
+<div class="tag">Do Good For Good</div>
+</section>
+
+<section id="closed" hidden>
+<h2>The pilot is full</h2>
+<p>All 20 places are taken or the sign-up window has closed. Add your details and we'll tell you if a place opens up.</p>
+<button type="button" id="b3">Join the waitlist</button>
+</section>
+
+</div></div></main>
+<footer>Version <span id="ver"></span></footer>
+<script>
+const VERSION="1.6.0",RELEASED="3 Dec 2026";document.getElementById("ver").textContent=VERSION+" · "+RELEASED;
+const AREAS=[["Inclusive business","People hired, paid or served"],["Community giving","Donations, volunteering, pro bono"],["Good jobs and skills","Fair employment and training"],["Carbon measured and reduced","A verified footprint and cuts"],["Waste and circularity","Less packaging, repair, reuse, recycling"],["Certified products","FSC, Singapore Green Label and similar"],["Not sure yet","We'll help you choose"]];
+const $=i=>document.getElementById(i);
+const fs=document.querySelector(".areas");
+AREAS.forEach(([n,d])=>{const l=document.createElement("label");l.className="area";l.innerHTML=`<input type="radio" name="area" value="${n}"><span><b>${n}</b><small>${d}</small><em></em></span>`;fs.appendChild(l)});
+// Show places left beside each area, from /api/lookup
+function areaPlaces(j){if(!j||!j.areas)return;const flex=j.flexAuto&&j.flexLeft>0;
+ fs.querySelectorAll("label.area").forEach(l=>{const n=l.querySelector("input").value,em=l.querySelector("em"),a=j.areas.find(x=>x.name===n);em.className="";
+  if(a){if(a.left>0)em.textContent=`${a.left} of ${a.cap} places left`;else if(flex)em.textContent="Area full: a shared place is still open";else{em.textContent="Full: you'll join the waitlist";em.className="full"}}
+  else em.textContent=flex?"Takes one of the shared places":"No shared places left: you'll join the waitlist"})}
+let state={uen:"",accountId:"",found:null,open:true,fallback:null,edit:null};
+const WA=t=>"https://wa.me/6587528845?text="+encodeURIComponent(t);
+const show=id=>["s1","sPick","sIn","s1b","s2","sE","done","closed"].forEach(s=>$(s).hidden=s!==id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function dots(left,total){total=total||20;const d=$("dots");d.innerHTML="";for(let i=0;i<total;i++){const e=document.createElement("i");if(i<total-left)e.className="on";d.appendChild(e)}$("count").textContent=left>0?`${left} places left`:"All places taken"}
+async function api(u,o){const r=await fetch(u,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"Something went wrong."),{status:r.status});return j}
+api("/api/lookup").then(j=>{dots(j.placesLeft,j.total);areaPlaces(j);state.open=j.open;if(!j.open)show("closed")}).catch(()=>{});
+$("f1").addEventListener("submit",async e=>{e.preventDefault();$("e1").textContent="";
+ const u=$("uen").value.trim(),m=$("mob").value.trim();
+ const uOk=u.replace(/[^0-9a-z]/gi,"").length>=6,mOk=m.replace(/\D/g,"").length>=8;
+ if(!uOk&&!mOk){$("e1").textContent="Enter your registration number or your mobile number.";return}
+ $("b1").disabled=true;try{const j=await api("/api/lookup?"+(uOk?"uen="+encodeURIComponent(u):"mobile="+encodeURIComponent(m)));
+ state.uen=uOk?u:"";handle(j,uOk?u:m)
+ }catch(err){$("e1").textContent=err.message}finally{$("b1").disabled=false}});
+function handle(j,tried){state.accountId=j.accountId||"";dots(j.placesLeft,j.total);areaPlaces(j);state.open=j.open;
+ if(j.choose){const p=$("picks");p.innerHTML="";j.choose.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c.company;b.style.cssText="display:block;margin:10px 0 0";b.onclick=async()=>{b.disabled=true;try{handle(await api("/api/lookup?accountId="+encodeURIComponent(c.accountId)),tried)}catch(err){$("e1").textContent=err.message;show("s1")}};p.appendChild(b)});show("sPick");return}
+ if(j.found&&j.eligible===false){$("inCo").textContent=j.company;$("waIn").href=WA(`Hi Jessie, I'd like to rejoin Brands For Good (${j.company}) and take part in the Verified pilot.`);show("sIn");return}
+ if(j.alreadySignedUp){state.found=j;$("meHint").textContent=j.maskedEmail?` (${j.maskedEmail})`:"";$("ee").value="";$("eE").textContent="";show("sE");return}
+ if(j.found){state.found=j;$("found").innerHTML=`<b>${esc(j.company)}</b>${j.brand?`<br>${esc(j.brand)}`:""}${j.maskedEmail?`<br>We'll write to ${esc(j.maskedEmail)}`:""}`;show("s2")}
+ else if(j.reason==="format"){$("e1").textContent="That doesn't look right. Check it and try again.";show("s1")}
+ else{state.found=null;$("waNf").href=WA(`Hi Jessie, I'm trying to sign up for Brands For Good Verified but couldn't find my company (I tried ${tried}).`);show("s1b")}}
+$("backPick").onclick=()=>show("s1");
+$("backIn").onclick=()=>show("s1");
+$("b1b").onclick=()=>{const n=$("cn").value.trim(),m=$("ce").value.trim();if(!n||!/^\S+@\S+\.\S+$/.test(m)){alert("Add your company name and a valid email.");return}state.fallback={companyName:n,contactEmail:m,contactMobile:$("cm").value.trim()};$("found").innerHTML=`<b>${esc(n)}</b><br>Our team will match this to your account.`;show("s2")};
+$("backE").onclick=()=>show("s1");
+$("fE").addEventListener("submit",async e=>{e.preventDefault();$("eE").textContent="";const m=$("ee").value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){$("eE").textContent="Enter a valid email.";return}
+ $("bE").disabled=true;try{const j=await api("/api/load",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uen:state.uen,accountId:state.accountId,email:m})});
+ state.edit={email:m};const f=state.found;$("found").innerHTML=`<b>${esc(f.company)}</b>${f.brand?`<br>${esc(f.brand)}`:""}<br>Editing your sign-up`;
+ fs.querySelectorAll("input").forEach(i=>i.checked=i.value===(j.areas[0]||""));$("claim").value=j.claim;$("cname").value=j.confirmerName;$("cemail").value=j.confirmerEmail;
+ $("consent").checked=true;$("b2").textContent="Save changes";show("s2")}catch(err){$("eE").textContent=err.message}finally{$("bE").disabled=false}});
+$("back1").onclick=()=>show("s1");$("back2").onclick=()=>{state.edit=null;$("b2").textContent="Sign up";show("s1")};
+$("f2").addEventListener("submit",async e=>{e.preventDefault();$("e2").textContent="";
+ const pick=fs.querySelector("input:checked"),area=pick?pick.value:"";
+ if(!area){$("e2").textContent="Choose the area for your claim.";return}
+ if($("claim").value.trim().length<10){$("e2").textContent="Write your claim in one line.";return}
+ if(!$("consent").checked){$("e2").textContent="Please tick the consent box.";return}
+ $("b2").disabled=true;try{
+ const j=await api("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uen:state.uen,accountId:state.accountId,area,areas:[area],claim:$("claim").value,confirmerName:$("cname").value,confirmerEmail:$("cemail").value,consent:true,website:$("website").value,...(state.edit?{edit:true,email:state.edit.email}:{}),...(state.found?{}:state.fallback)})});
+ if(j.edited){$("dt").textContent="Changes saved";$("dp").textContent="Your sign-up has been updated."}
+ else if(j.status==="Waitlist"){$("dt").textContent="You're on the waitlist";$("dp").textContent=`The places in ${j.area} are taken. We'll be in touch if one opens up.`}
+ else if(j.status==="Needs review"){$("dt").textContent="Thank you, we have your details";$("dp").textContent="We'll check your details against our membership records and confirm by email. For a faster reply, WhatsApp Jessie on +65 8752 8845."}
+ else{$("dt").textContent="You're in";$("dp").textContent="Your place is confirmed. We have sent a confirmation email for your records."}
+ show("done")}catch(err){$("e2").textContent=err.message}finally{$("b2").disabled=false}});
+$("b3").onclick=()=>show("s1");
+</script>
+</body></html>

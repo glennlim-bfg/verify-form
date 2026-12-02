@@ -1,0 +1,43 @@
+# Changelog
+
+## 1.6.0 (3 Dec 2026)
+- Places are now capped by claim area for a good mix: 3 in each of the six areas, plus 2 flex places (20 in total). Edit CAPS, FLEX and FLEX_AUTO in netlify/functions/_shared.js.
+- Members choose one main area (was: one or more). Each area shows how many places are left.
+- Places are worked out oldest first: a sign-up takes a place in its area; once the area is full (or for "Not sure yet") it takes a flex place; when those are gone it goes to the Waitlist.
+- FLEX_AUTO = false hands the flex places out by hand instead: full areas go to the Waitlist and the team confirms flex places in Airtable.
+- Editing a sign-up cannot move it into a full area.
+- The waitlist message names the area that is full. The form closes when all 20 places are taken or on 10 December.
+
+## 1.5.2 (26 Nov 2026)
+- Mobile lookup reads each contact's company and status straight from the Contacts table (one call) and matches the number as a number or as text. A failed account fetch can no longer turn into "not found".
+- /api/lookup?mobile=...&debug=1 returns only how many contacts and accounts matched, to help diagnose.
+
+## 1.5.1 (26 Nov 2026)
+- Fix: mobile lookup never matched because the account was fetched with a call that ignores field selection. Accounts are now fetched through the list call.
+- A mobile number linked to several accounts now shows a "Which company?" pick list instead of taking the first account (which could be a former one).
+
+## 1.5.0 (26 Nov 2026)
+- Verified form is for active members only: wording on the page, and the check now rejects former members (Status Expired or Offline) with a prompt to rejoin at bfg.sg/join or WhatsApp Jessie (+65 8752 8845).
+- First page accepts a mobile number as well as a UEN. The mobile is matched to a contact, then to their account.
+- When no match is found, a WhatsApp Jessie button (prefilled message) is shown above the leave-your-details form. That form now also takes a mobile and stores company, email and mobile in new "Unmatched" columns on Verified Sign-ups. An Airtable automation (draft) emails hello@ when a row becomes "Needs review".
+- "Needs review" rows no longer use up one of the 20 places.
+- Sign-ups are tied to the account record, so accounts with no UEN on file can still sign up through a mobile match.
+
+## 1.4.0 (25 Nov 2026)
+- Course page: capped at 20 seats (live count on the page; a full message once taken). Last page is now a plain confirmation with no WhatsApp step; the confirmation email is sent by an Airtable automation.
+- Sign-ups also store first name and a price note for the email.
+
+## 1.3.0 (25 Nov 2026)
+- New page /ai: member registration for the Building Your Executive Assistant course (11 Dec 2026). Saves name, company, email, mobile and consent to the AI Course Sign-ups table, matches the email to a member account, then hands off to the course provider on WhatsApp.
+
+## 1.2.0 (25 Nov 2026)
+- Label changed to "Your Business Registration Number (e.g. ACRA UEN)"; sample number is no longer a real member's.
+- Existing sign-ups can be edited: confirm the email on file, then change areas, claim and confirmer.
+- Logo links back to the start. Version shown in the page footer.
+
+## 1.1.0 (25 Nov 2026)
+- Registration number check loosened (6 to 12 letters and digits) so test numbers work.
+- Confirmation wording: "We have sent a confirmation email for your records."
+
+## 1.0.0 (25 Nov 2026)
+- First release: registration number lookup, claim areas, one-line claim, optional confirmer, consent, 20-place counter, waitlist.
