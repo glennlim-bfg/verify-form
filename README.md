@@ -15,3 +15,9 @@ Netlify project. Static page (index.html) plus two functions (lookup, submit) th
 - Match found: row saved as Confirmed if its area (or a flex place) has room, otherwise Waitlist. Not found: row saved as Needs review, which does not use a place.
 - One sign-up per account. Public lookup shows only company, brand and a masked email.
 Version: see CHANGELOG.md (also shown in the page footer; edit VERSION in index.html).
+
+## Publishing (from 3 Dec 2026)
+Code lives in GitHub (glennlim-bfg/verify-form); Netlify deploys it automatically.
+- `main` = live site. Every push to main is a production deploy (15 Netlify credits; the free plan has 300 a month, shared by all our Netlify sites).
+- `dev` = work in progress. Branch deploys are free: check changes on the dev preview link, then merge dev into main once to go live.
+- Pushes that change only .md files (README, CHANGELOG) skip the deploy.
