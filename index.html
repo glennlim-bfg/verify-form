@@ -156,7 +156,7 @@ footer{max-width:640px;margin:0 auto;padding:0 20px 36px;color:#4b5a78;font-size
 </div></div></main>
 <footer>Version <span id="ver"></span></footer>
 <script>
-const VERSION="1.8.0",RELEASED="3 Dec 2026";document.getElementById("ver").textContent=VERSION+" · "+RELEASED;
+const VERSION="1.8.1",RELEASED="3 Dec 2026";document.getElementById("ver").textContent=VERSION+" · "+RELEASED;
 const AREAS=[["Inclusive business","People hired, paid or served"],["Community giving","Donations, volunteering, pro bono"],["Good jobs and skills","Fair employment and training"],["Carbon measured and reduced","A verified footprint and cuts"],["Waste and circularity","Less packaging, repair, reuse, recycling"],["Certified products","FSC, Singapore Green Label and similar"],["Not sure yet","We'll help you choose"]];
 const $=i=>document.getElementById(i);
 const fs=document.querySelector(".areas");
@@ -184,7 +184,7 @@ function handle(j,tried){state.accountId=j.accountId||"";dots(j.placesLeft,j.tot
  if(j.choose){const p=$("picks");p.innerHTML="";j.choose.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c.company;b.style.cssText="display:block;margin:10px 0 0";b.onclick=async()=>{b.disabled=true;try{state.picked=c.company;handle(await api("/api/lookup?accountId="+encodeURIComponent(c.accountId)),tried)}catch(err){$("e1").textContent=err.message;show("s1")}};p.appendChild(b)});show("sPick");return}
  if(j.found&&j.eligible===false){$("inCo").textContent=j.company||"";$("inCoW").hidden=!j.company;$("waIn").href=WA(j.company?`Hi Jessie, I'd like to rejoin Brands For Good (${j.company}) and take part in the Verified pilot.`:`Hi Jessie, I'd like to rejoin Brands For Good and take part in the Verified pilot.`);show("sIn");return}
  if(j.alreadySignedUp){state.picked=state.picked||"";state.found=j;$("meHint").textContent=j.maskedEmail?` (${j.maskedEmail})`:"";$("ee").value="";$("eE").textContent="";show("sE");return}
- if(j.found){state.found=j;const nm=j.company||state.picked||"";$("found").innerHTML=j.hidden?`<b>${nm?esc(nm):"We found your membership"}</b><br>We'll write to the email we have on file for your company.`:`<b>${esc(j.company)}</b>${j.brand?`<br>${esc(j.brand)}`:""}${j.maskedEmail?`<br>We'll write to ${esc(j.maskedEmail)}`:""}`;show("s2")}
+ if(j.found){state.found=j;const nm=j.company||j.maskedCompany||state.picked||"";$("found").innerHTML=j.hidden?`<b>${nm?esc(nm):"Your membership"}</b><br>We found your membership. We'll write to the email we have on file for your company.`:`<b>${esc(j.company)}</b>${j.brand?`<br>${esc(j.brand)}`:""}${j.maskedEmail?`<br>We'll write to ${esc(j.maskedEmail)}`:""}`;show("s2")}
  else if(j.reason==="format"){$("e1").textContent="That doesn't look right. Check it and try again.";show("s1")}
  else{state.found=null;$("waNf").href=WA(`Hi Jessie, I'm trying to sign up for Brands For Good Verified but couldn't find my company (I tried ${tried}).`);show("s1b")}}
 $("backPick").onclick=()=>show("s1");
@@ -193,7 +193,7 @@ $("b1b").onclick=()=>{const n=$("cn").value.trim(),m=$("ce").value.trim();if(!n|
 $("backE").onclick=()=>show("s1");
 $("fE").addEventListener("submit",async e=>{e.preventDefault();$("eE").textContent="";const m=$("ee").value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){$("eE").textContent="Enter a valid email.";return}
  $("bE").disabled=true;try{const j=await api("/api/load",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uen:state.uen,accountId:state.accountId,email:m})});
- state.edit={email:m};const f=state.found;$("found").innerHTML=`<b>${esc(f.company||state.picked||"Your membership")}</b>${f.brand?`<br>${esc(f.brand)}`:""}<br>Editing your sign-up`;
+ state.edit={email:m};const f=state.found;$("found").innerHTML=`<b>${esc(f.company||f.maskedCompany||state.picked||"Your membership")}</b>${f.brand?`<br>${esc(f.brand)}`:""}<br>Editing your sign-up`;
  fs.querySelectorAll("input").forEach(i=>i.checked=i.value===(j.areas[0]||""));$("claim").value=j.claim;$("cname").value=j.confirmerName;$("cemail").value=j.confirmerEmail;
  $("consent").checked=true;$("b2").textContent="Save changes";show("s2")}catch(err){$("eE").textContent=err.message}finally{$("bE").disabled=false}});
 $("back1").onclick=()=>show("s1");$("back2").onclick=()=>{state.edit=null;$("b2").textContent="Sign up";show("s1")};

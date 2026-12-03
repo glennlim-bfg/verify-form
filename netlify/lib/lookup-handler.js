@@ -21,7 +21,7 @@ exports.handler = async (event) => {
       if (!isEligible(acc)) return json(200, { ...base, found: true, eligible: false, company });
       const emails = acc.fields[F.emails] || [], brands = acc.fields[F.brands];
       return json(200, { ...base, found: true, eligible: true, accountId: acc.id, uen: hide ? "" : acc.fields[F.uen] || "",
-        alreadySignedUp: accounts.has(acc.id), company, hidden: !!hide,
+        alreadySignedUp: accounts.has(acc.id), company, hidden: !!hide, maskedCompany: hide ? maskName(acc.fields[F.company] || "") : "",
         brand: hide ? "" : Array.isArray(brands) ? brands.join(", ") : brands || "", maskedEmail: hide ? "" : mask(emails[0]) });
     };
 
@@ -39,6 +39,6 @@ exports.handler = async (event) => {
     if (!ok.length) return json(200, { ...base, found: true, eligible: false, company: "" });
     const full = await getAccount(ok[0].id).catch((e) => { console.error(e); return null; });
     if (full) return reply(full, true);
-    return json(200, { ...base, found: true, eligible: true, accountId: ok[0].id, uen: "", alreadySignedUp: accounts.has(ok[0].id), company: "", hidden: true, brand: "", maskedEmail: "" });
+    return json(200, { ...base, found: true, eligible: true, accountId: ok[0].id, uen: "", alreadySignedUp: accounts.has(ok[0].id), company: "", hidden: true, maskedCompany: maskName(ok[0].company), brand: "", maskedEmail: "" });
   } catch (e) { console.error(e); return json(500, { error: "Something went wrong. Please try again." }); }
 };

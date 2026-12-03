@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.8.1 (3 Dec 2026)
+- A mobile lookup now shows the member's company name partly hidden (e.g. "Br**** Fo* Go** Ltd"), so members can see we found the right membership.
+
 ## 1.8.0 (3 Dec 2026)
 - Mobile lookups no longer show the company name, brand or masked email, so a phone number can't be used to find out which company a person belongs to. A number linked to several companies shows partly hidden names (e.g. "Br**** Fo* Go** Ltd") to choose from. UEN lookups are unchanged.
 - Attempt limits: /api/lookup allows 10 requests and /api/submit 5 requests per visitor every 3 minutes; Netlify blocks the rest and the page asks the person to wait. (The free plan allows 2 such rules.)
