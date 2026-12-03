@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 (3 Dec 2026)
+- Mobile lookups no longer show the company name, brand or masked email, so a phone number can't be used to find out which company a person belongs to. A number linked to several companies shows partly hidden names (e.g. "Br**** Fo* Go** Ltd") to choose from. UEN lookups are unchanged.
+- Attempt limits: /api/lookup allows 10 requests and /api/submit 5 requests per visitor every 3 minutes; Netlify blocks the rest and the page asks the person to wait. (The free plan allows 2 such rules.)
+- Removed the debug=1 switch from /api/lookup.
+- lookup and submit moved to Netlify's newer function format (netlify/functions/*.mjs, logic in netlify/lib/) because rate limits only work there.
+
 ## 1.7.0 (3 Dec 2026)
 - 21 places: the 2 flex places are replaced by an extra place in each "people" area. Inclusive business, Good jobs and skills and Community giving now have 4 places each; Carbon, Waste and Certified products keep 3 each.
 - "Not sure yet" is saved as Needs review (no place used) and the member is told we'll help them choose an area.

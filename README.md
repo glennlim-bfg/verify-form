@@ -1,6 +1,6 @@
 # Brands For Good Verified: sign-up form
 
-Netlify project. Static page (index.html) plus two functions (lookup, submit) that talk to Airtable.
+Netlify project. Static page (index.html) plus functions that talk to Airtable: lookup and submit (netlify/functions/*.mjs, rate-limited, logic in netlify/lib/), load and ai-signup.
 
 ## Deploy
 1. Netlify > Add new site > Deploy manually > drag this folder in (or connect a repo).
@@ -13,7 +13,8 @@ Netlify project. Static page (index.html) plus two functions (lookup, submit) th
 - 21 places: 4 each in Inclusive business, Good jobs and skills and Community giving, 3 each in the other three areas, no flex places; closes 10 December 2026 23:59 SGT (edit CAPS / FLEX / FLEX_AUTO / CLOSES in netlify/functions/_shared.js).
 - Active members only: eligible Status = Active, New, Secondary or At Risk (ELIGIBLE in _shared.js). Expired and Offline are turned away with a rejoin prompt.
 - Match found: row saved as Confirmed if its area has room, otherwise Waitlist. "Not sure yet" is saved as Needs review so the team can help choose an area. Not found: row saved as Needs review, which does not use a place.
-- One sign-up per account. Public lookup shows only company, brand and a masked email.
+- One sign-up per account. A UEN lookup shows only company, brand and a masked email; a mobile lookup shows none of these.
+- Rate limits: 10 lookups and 5 submits per visitor per 3 minutes (config at the bottom of lookup.mjs and submit.mjs).
 Version: see CHANGELOG.md (also shown in the page footer; edit VERSION in index.html).
 
 ## Publishing (from 3 Dec 2026)

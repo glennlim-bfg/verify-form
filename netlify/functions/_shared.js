@@ -134,7 +134,10 @@ const emailMatches = (acc, email) => {
   const e = String(email || "").trim().toLowerCase();
   return !!e && (acc.fields[F.emails] || []).some((x) => String(x).trim().toLowerCase() === e);
 };
+// "Brands For Good Ltd" -> "Br**** Fo* Go** Ltd": enough for a person to recognise their own company in a pick list.
+const KEEP = new Set(["PTE", "LTD", "PRIVATE", "LIMITED", "LLP", "CO", "INC", "&"]);
+const maskName = (n) => String(n || "").split(/\s+/).filter(Boolean).map((w) => (KEEP.has(w.replace(/[.,()]/g, "").toUpperCase()) || w.length <= 2 ? w : w.slice(0, 2) + "*".repeat(w.length - 2))).join(" ");
 const mask = (e) => { if (!e || !e.includes("@")) return ""; const [u, d] = e.split("@"); return `${u[0]}${"*".repeat(Math.max(2, Math.min(u.length - 1, 6)))}@${d}`; };
 const json = (code, body) => ({ statusCode: code, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }, body: JSON.stringify(body) });
 
-module.exports = { CAPS, FLEX, FLEX_AUTO, placeFor, holdsPlace, isEligible, getAccount, findAccountsByMobile, cleanMobile, validMobile, waLink, findSignup, emailMatches, S, F, PLACES, CLOSES, AREAS, SIGNUPS, at, cleanUen, validUen, findAccount, counts, mask, json };
+module.exports = { maskName, CAPS, FLEX, FLEX_AUTO, placeFor, holdsPlace, isEligible, getAccount, findAccountsByMobile, cleanMobile, validMobile, waLink, findSignup, emailMatches, S, F, PLACES, CLOSES, AREAS, SIGNUPS, at, cleanUen, validUen, findAccount, counts, mask, json };

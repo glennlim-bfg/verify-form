@@ -1,4 +1,4 @@
-const { placeFor, holdsPlace, isEligible, getAccount, cleanMobile, validMobile, findSignup, emailMatches, S, F, PLACES, CLOSES, AREAS, SIGNUPS, at, cleanUen, validUen, findAccount, counts, json } = require("./_shared");
+const { placeFor, holdsPlace, isEligible, getAccount, cleanMobile, validMobile, findSignup, emailMatches, S, F, PLACES, CLOSES, AREAS, SIGNUPS, at, cleanUen, validUen, findAccount, counts, json } = require("../functions/_shared");
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return json(405, { error: "POST only" });

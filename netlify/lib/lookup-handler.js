@@ -1,4 +1,4 @@
-const { CAPS, FLEX, FLEX_AUTO, F, PLACES, CLOSES, cleanUen, validUen, cleanMobile, validMobile, findAccount, findAccountsByMobile, getAccount, isEligible, counts, mask, json } = require("./_shared");
+const { CAPS, FLEX, FLEX_AUTO, F, PLACES, CLOSES, cleanUen, validUen, cleanMobile, validMobile, findAccount, findAccountsByMobile, getAccount, isEligible, counts, mask, maskName, json } = require("../functions/_shared");
 
 exports.handler = async (event) => {
   try {
@@ -12,31 +12,33 @@ exports.handler = async (event) => {
     const base = { open, placesLeft, total: PLACES, taken, areas, flex: FLEX, flexLeft, flexAuto: FLEX_AUTO };
     if (!uen && !mobile && !pick) return json(200, base);
 
-    const reply = (acc) => {
-      const company = acc.fields[F.company] || "";
+    // UEN lookups show the company (UENs and company names are public on ACRA).
+    // Mobile lookups (and picks from the mobile list) never show the company name, brand or email,
+    // so nobody can type in a phone number to find out which company a person belongs to.
+    const reply = (acc, hide) => {
+      const company = hide ? "" : acc.fields[F.company] || "";
       // Former members (Expired or Offline) cannot sign up: nudge them to rejoin.
       if (!isEligible(acc)) return json(200, { ...base, found: true, eligible: false, company });
       const emails = acc.fields[F.emails] || [], brands = acc.fields[F.brands];
-      return json(200, { ...base, found: true, eligible: true, accountId: acc.id, uen: acc.fields[F.uen] || "",
-        alreadySignedUp: accounts.has(acc.id), company,
-        brand: Array.isArray(brands) ? brands.join(", ") : brands || "", maskedEmail: mask(emails[0]) });
+      return json(200, { ...base, found: true, eligible: true, accountId: acc.id, uen: hide ? "" : acc.fields[F.uen] || "",
+        alreadySignedUp: accounts.has(acc.id), company, hidden: !!hide,
+        brand: hide ? "" : Array.isArray(brands) ? brands.join(", ") : brands || "", maskedEmail: hide ? "" : mask(emails[0]) });
     };
 
-    if (pick) { const acc = await getAccount(pick); return acc ? reply(acc) : json(200, { ...base, found: false, reason: "notfound" }); }
+    if (pick) { const acc = await getAccount(pick); return acc ? reply(acc, true) : json(200, { ...base, found: false, reason: "notfound" }); }
     if (uen) {
       if (!validUen(uen)) return json(200, { ...base, found: false, reason: "format" });
       const acc = await findAccount(uen);
       return acc ? reply(acc) : json(200, { ...base, found: false, reason: "notfound" });
     }
     if (!validMobile(mobile)) return json(200, { ...base, found: false, reason: "format" });
-    const { found: nContacts, accounts: accs } = await findAccountsByMobile(mobile);
-    if (qs.debug) return json(200, { contactsMatched: nContacts, accountsFound: accs.length });
+    const { accounts: accs } = await findAccountsByMobile(mobile);
     if (!accs.length) return json(200, { ...base, found: false, reason: "notfound" });
     const ok = accs.filter(isEligible);
-    if (ok.length > 1) return json(200, { ...base, found: true, choose: ok.map((a) => ({ accountId: a.id, company: a.company })) });
-    if (!ok.length) return json(200, { ...base, found: true, eligible: false, company: accs[0].company });
+    if (ok.length > 1) return json(200, { ...base, found: true, choose: ok.map((a) => ({ accountId: a.id, company: maskName(a.company) })) });
+    if (!ok.length) return json(200, { ...base, found: true, eligible: false, company: "" });
     const full = await getAccount(ok[0].id).catch((e) => { console.error(e); return null; });
-    if (full) return reply(full);
-    return json(200, { ...base, found: true, eligible: true, accountId: ok[0].id, uen: "", alreadySignedUp: accounts.has(ok[0].id), company: ok[0].company, brand: "", maskedEmail: "" });
+    if (full) return reply(full, true);
+    return json(200, { ...base, found: true, eligible: true, accountId: ok[0].id, uen: "", alreadySignedUp: accounts.has(ok[0].id), company: "", hidden: true, brand: "", maskedEmail: "" });
   } catch (e) { console.error(e); return json(500, { error: "Something went wrong. Please try again." }); }
 };
