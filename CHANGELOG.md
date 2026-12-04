@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 (4 Dec 2026)
+- Moving to Cloudflare: one Worker (src/worker.js, wrangler.jsonc) serves the sign-up form, /ai and the new /claim page plus every /api route. Netlify keeps working as a fallback until the switch.
+- New Claim Builder at /claim (claim.html, src/claim.js): pilot members sign in with UEN or mobile plus their email on file, then an AI claim coach helps them draft one claim at a time. Drafts save to the Verified Claims table in Airtable; "Send to my claim coach" sets the status to Ready for coach. Claims the coach has picked up are locked.
+- The AI coach rules are not in this repo. They live in Airtable (Resources > "Verified Claim Builder - AI coach rules") and are read at runtime, refreshed every 5 minutes.
+- Attempt limits on Cloudflare (per visitor per minute): lookup 6, submit/load/ai-signup 4, claim 12. The page-load count call is not limited.
+
 ## 1.8.1 (3 Dec 2026)
 - A mobile lookup now shows the member's company name partly hidden (e.g. "Br**** Fo* Go** Ltd"), so members can see we found the right membership.
 

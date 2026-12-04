@@ -1,4 +1,14 @@
-# Brands For Good Verified: sign-up form
+# Brands For Good Verified: verify.bfg.sg
+
+From 2.0.0 the site runs as a Cloudflare Worker (src/worker.js, config in wrangler.jsonc): sign-up form (index.html), AI course (/ai), Claim Builder (/claim) and the /api routes. The Netlify setup below stays as a fallback until the DNS switch.
+
+## Cloudflare
+- Secrets (Worker > Settings > Variables and Secrets): AIRTABLE_TOKEN, ANTHROPIC_API_KEY. Optional: CLAIM_MODEL (default claude-sonnet-5-5), CLAIM_SECRET (signs member sessions).
+- Deploys: Workers Builds connected to this repo; main = production, dev = preview.
+- The AI coach rules live in Airtable (Resources table, record recMNXN3Gciqzi80N), not in this repo. Edit them there.
+- Files that are not part of the site are kept out by .assetsignore.
+
+## Netlify (fallback)
 
 Netlify project. Static page (index.html) plus functions that talk to Airtable: lookup and submit (netlify/functions/*.mjs, rate-limited, logic in netlify/lib/), load and ai-signup.
 

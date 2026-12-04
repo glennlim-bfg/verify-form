@@ -1,0 +1,23 @@
+// Cloudflare Worker for verify.bfg.sg (sign-up form, /ai course page, /claim Claim Builder).
+// Secrets (set in the Cloudflare dashboard, never in this file): AIRTABLE_TOKEN, ANTHROPIC_API_KEY.
+// Optional: CLAIM_MODEL (default claude-sonnet-5-5), CLAIM_SECRET (signs member sessions).
+{
+  "name": "verify-bfg",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  // Per-visitor limits. Cloudflare windows are 10 or 60 seconds.
+  "ratelimits": [
+    { "name": "LOOKUP_LIMIT", "namespace_id": "2601", "simple": { "limit": 6, "period": 60 } },
+    { "name": "SUBMIT_LIMIT", "namespace_id": "2602", "simple": { "limit": 4, "period": 60 } },
+    { "name": "CLAIM_LIMIT", "namespace_id": "2603", "simple": { "limit": 12, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

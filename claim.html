@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brands For Good Verified: Claim Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2083A8;--mist:#C5E4EF;--orange:#EB7C30;--off:#F5F5EF;--navy:#13254B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--off);color:var(--navy);font:18px/1.5 "Nunito Sans",system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:36px 20px 40px}
+.wrap{max-width:640px;margin:0 auto}
+header a{display:inline-block}
+header img{height:56px;background:var(--off);padding:8px 14px;border-radius:10px;display:block;margin-bottom:24px}
+h1{font:500 38px/1.15 Oswald,sans-serif;margin:0 0 10px}
+header p{margin:0;font-size:20px;color:var(--mist)}
+.places{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.places i{width:18px;height:18px;border-radius:50%;background:var(--mist);opacity:.9}
+.places i.on{background:var(--orange);opacity:1}
+.members{margin-top:10px!important;font-weight:800;color:#fff!important;font-size:18px!important}
+.count{margin-top:10px;font-weight:800;color:#fff}
+main{padding:28px 20px 60px}
+.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(19,37,75,.12)}
+label,legend{display:block;font-weight:800;margin:22px 0 6px;padding:0}
+label:first-child{margin-top:0}
+.hint{font-weight:400;color:#4b5a78;font-size:16px;margin:0 0 8px}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid #cfd8e3;border-radius:10px;background:#fff;color:var(--navy)}
+input:focus,textarea:focus,button:focus-visible,.area:focus-within{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--blue)}
+textarea{min-height:92px;resize:vertical}
+button{font:800 18px "Nunito Sans";background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px 30px;cursor:pointer;margin-top:24px}
+button.sec{background:none;color:var(--blue);padding:14px 8px}
+button:disabled{opacity:.5;cursor:default}
+.areas{display:grid;gap:8px;border:0;padding:0;margin:0}
+.area{display:flex;gap:12px;align-items:flex-start;border:2px solid #cfd8e3;border-radius:10px;padding:10px 14px;cursor:pointer}
+.area input{margin-top:6px;accent-color:var(--blue);width:18px;height:18px}
+.area span small{display:block;color:#4b5a78;font-size:15px}
+.area em{display:inline-block;font-style:normal;font-size:14px;font-weight:800;color:var(--blue);margin-top:2px}
+.area em.full{color:#b3261e}
+.found{background:var(--mist);border-radius:12px;padding:16px 18px;margin-top:18px}
+.found b{font-size:20px}
+.err{color:#b3261e;font-weight:600;margin-top:14px;min-height:1em}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:16px}
+.consent input{margin-top:5px;accent-color:var(--blue);width:18px;height:18px}
+.hp{position:absolute;left:-9999px}
+.or{display:flex;align-items:center;gap:12px;margin:22px 0 0;color:#4b5a78;font-weight:800;font-size:15px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#cfd8e3}
+a.wa{display:inline-block;background:#25D366;color:#073b1c;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 26px;margin-top:20px}
+a.wa:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+input[type=tel]{width:100%;font:inherit;padding:12px 14px;border:2px solid #cfd8e3;border-radius:10px;background:#fff;color:var(--navy)}
+input[type=tel]:focus{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--blue)}
+[hidden]{display:none!important}
+h2{font:500 30px Oswald,sans-serif;margin:0 0 8px}
+footer{max-width:640px;margin:0 auto;padding:0 20px 36px;color:#4b5a78;font-size:14px}
+.tag{font-family:"Nunito Sans";font-style:italic;color:var(--blue);margin-top:22px}
+
+.list{display:grid;gap:10px;margin-top:16px}
+.item{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.item b{display:block}
+.item button{margin:0;padding:8px 18px;font-size:16px}
+.pill{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--mist);color:var(--navy);margin-top:4px}
+.pill.ready{background:#fde3cf}.pill.done{background:#d6f0dc}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow-y:auto;padding:4px 2px 8px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;font-size:17px}
+.msg.ai{background:var(--mist);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.wait{opacity:.7;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{margin:0;padding:8px 14px;font-size:15px;background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.compose{display:flex;gap:8px;margin-top:12px;align-items:flex-end}
+.compose textarea{min-height:56px}
+.compose button{margin:0;padding:12px 20px}
+.draft dl{margin:8px 0 0;display:grid;grid-template-columns:120px 1fr;gap:4px 12px;font-size:16px}
+.draft dt{font-weight:800;color:#4b5a78}.draft dd{margin:0}
+.draft h3{font:500 24px/1.2 Oswald,sans-serif;margin:4px 0 6px}
+.missing{background:#fff6ee;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:16px}
+.missing ul{margin:6px 0 0;padding-left:20px}
+.row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.lock{background:#fff6ee;border-radius:12px;padding:12px 16px;margin-top:14px}
+.edit label{margin-top:14px;font-size:16px}
+.gap{margin-top:18px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="https://brandsforgood.org"><img src="/logo.png" alt="Brands For Good"></a>
+<h1>Build your Verified claim</h1>
+<p>Our AI claim coach helps you turn what you did into one clear claim. Your claim coach at Brands For Good takes it from there.</p>
+</div></header>
+<main class="wrap">
+
+<section id="sIn" class="card">
+<h2>Sign in</h2>
+<p class="hint">Use your company's registration number (UEN) or your mobile, and the email we have on file for you.</p>
+<label for="uen">Registration number (UEN)</label>
+<input id="uen" type="text" autocomplete="off" placeholder="e.g. 201234567K">
+<div class="or">or</div>
+<label for="mob">Mobile</label>
+<input id="mob" type="tel" autocomplete="tel" placeholder="e.g. 9123 4567">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email">
+<input id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button id="bIn">Sign in</button>
+<div class="err" id="eIn" role="alert"></div>
+</section>
+
+<section id="sList" class="card" hidden>
+<h2 id="hi">Your claims</h2>
+<p class="hint" id="suLine"></p>
+<div class="list" id="list"></div>
+<button id="bNew">Start my claim</button>
+<p class="hint gap">Your first claim is free.</p>
+<div class="err" id="eList" role="alert"></div>
+</section>
+
+<section id="sBuild" hidden>
+<div class="card">
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<div class="compose" id="compose">
+<textarea id="say" placeholder="Type your answer" aria-label="Your answer"></textarea>
+<button id="bSay">Send</button>
+</div>
+<div class="err" id="eBuild" role="alert"></div>
+</div>
+
+<div class="card draft gap" id="draftCard">
+<p class="hint" style="margin:0">Your claim so far</p>
+<div id="view">
+<h3 id="dHead">Not started</h3>
+<p id="dStmt" style="margin:0"></p>
+<dl id="dl"></dl>
+</div>
+<div id="edit" class="edit" hidden></div>
+<div class="missing" id="miss" hidden><b>Still needed</b><ul id="missList"></ul></div>
+<div class="lock" id="lock" hidden></div>
+<div class="row">
+<button class="sec" id="bEdit">Edit myself</button>
+<button class="sec" id="bSave">Save draft</button>
+<button id="bSend" disabled>Send to my claim coach</button>
+<button class="sec" id="bBack">My claims</button>
+</div>
+<div class="err" id="eDraft" role="alert"></div>
+</div>
+</section>
+
+<section id="sSent" class="card" hidden>
+<h2>Sent to your claim coach</h2>
+<p>Thank you. Your claim coach at Brands For Good will look at it, then reach out to your confirmer. We'll be in touch if anything else is needed.</p>
+<button id="bMore">Back to my claims</button>
+</section>
+
+</main>
+<footer>The AI coach only helps you draft. Your claim coach and an independent reviewer decide what is Verified. Questions? WhatsApp Jessie on +65 8752 8845. · <span id="ver"></span></footer>
+<script>
+const VERSION="2.0.0",RELEASED="4 Dec 2026";document.getElementById("ver").textContent=VERSION+" · "+RELEASED;
+const $=id=>document.getElementById(id);
+const FIELDS=[["subArea","Area"],["figure","Number"],["base","Out of"],["period","Period"],["label","Label"],["confirmer","Confirmed by"],["proof","Proof"]];
+const EDIT=[["headline","Headline"],["statement","Statement"],["subArea","Sub area"],["figure","Number"],["base","Out of"],["period","Period"],["proof","Records or proof"],["confirmerName","Confirmer's name"],["confirmerOrg","Confirmer's organisation"],["confirmerEmail","Confirmer's email"]];
+let S={token:"",me:null,claims:[],cur:null};
+const store={get(k){try{return JSON.parse(sessionStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function show(id){["sIn","sList","sBuild","sSent"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+async function api(body){
+ const r=await fetch("/api/claim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:S.token,...body})});
+ const t=(await r.text()).trim();let j={};try{j=JSON.parse(t)}catch(e){}
+ if(r.status===429)throw new Error("Too many tries. Please wait a minute and try again.");
+ if(r.status===401&&j.signin){S.token="";store.set("claimToken",null);show("sIn");}
+ if(!r.ok)throw Object.assign(new Error(j.error||"Something went wrong. Please try again."),{data:j});
+ return j}
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pillCls=s=>s==="Ready for coach"?"ready":(s==="Verified"?"done":"");
+
+$("bIn").onclick=async()=>{
+ $("eIn").textContent="";$("bIn").disabled=true;
+ try{const j=await api({action:"signin",uen:$("uen").value,mobile:$("mob").value,email:$("email").value,website:$("website").value});
+  S.token=j.token;S.me={company:j.company,brand:j.brand,signup:j.signup};S.claims=j.claims||[];store.set("claimToken",{token:S.token,me:S.me});renderList()}
+ catch(e){$("eIn").textContent=e.message}finally{$("bIn").disabled=false}};
+
+function renderList(){
+ $("hi").textContent="Hello, "+(S.me.brand||S.me.company);
+ $("suLine").textContent=S.me.signup&&S.me.signup.claim?"You signed up with: \u201c"+S.me.signup.claim+"\u201d":"";
+ const L=$("list");L.innerHTML="";
+ S.claims.forEach(c=>{const d=document.createElement("div");d.className="item";
+  d.innerHTML="<div><b>"+esc(c.draft.headline||"Draft claim")+"</b><span class='pill "+pillCls(c.status)+"'>"+esc(c.status||"Drafting")+"</span></div>";
+  const b=document.createElement("button");b.textContent=c.editable?"Continue":"View";b.onclick=()=>openClaim(c);d.appendChild(b);L.appendChild(d)});
+ $("bNew").textContent=S.claims.length?"Start another claim":"Start my claim";
+ show("sList")}
+$("bNew").onclick=()=>openClaim(null);
+$("bBack").onclick=$("bMore").onclick=async()=>{try{S.claims=(await api({action:"claims"})).claims||[]}catch(e){}renderList()};
+
+function openClaim(c){
+ const key="chat:"+(c?c.id:"new");
+ const saved=c?store.get(key):null;
+ S.cur={id:c?c.id:"",editable:c?c.editable:true,status:c?c.status:"",draft:c?{...c.draft}:{},msgs:saved||[],missing:[],notes:"",ready:c?c.status==="Ready for coach":false,fresh:!c&&S.claims.length>0};
+ $("chat").innerHTML="";$("chips").innerHTML="";$("eBuild").textContent="";$("eDraft").textContent="";
+ S.cur.msgs.forEach(m=>bubble(m.role,m.content));
+ $("compose").hidden=!S.cur.editable;$("bEdit").hidden=$("bSave").hidden=$("bSend").hidden=!S.cur.editable;
+ $("lock").hidden=S.cur.editable;$("lock").textContent="Your claim coach is already looking at this claim, so it can't be changed here. WhatsApp Jessie on +65 8752 8845 if something needs fixing.";
+ $("edit").hidden=true;$("view").hidden=false;$("bEdit").textContent="Edit myself";
+ renderDraft();show("sBuild");
+ if(S.cur.editable&&!S.cur.msgs.length)turn()}
+function bubble(role,text,wait){const d=document.createElement("div");d.className="msg "+(role==="assistant"?"ai":"me")+(wait?" wait":"");d.textContent=text;$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight;return d}
+function renderDraft(){
+ const d=S.cur.draft;$("dHead").textContent=d.headline||"Not started";$("dStmt").textContent=d.statement||"";
+ const conf=[d.confirmerName,d.confirmerOrg,d.confirmerEmail].filter(Boolean).join(", ");
+ const area=[d.area,d.subArea].filter(Boolean).join(" \u203a ");
+ $("dl").innerHTML=FIELDS.map(([k,l])=>{const v=k==="confirmer"?conf:k==="subArea"?area:d[k];return v?"<dt>"+l+"</dt><dd>"+esc(v)+"</dd>":""}).join("");
+ const m=S.cur.missing||[];$("miss").hidden=!m.length||!S.cur.editable;$("missList").innerHTML=m.map(x=>"<li>"+esc(x)+"</li>").join("");
+ $("bSend").disabled=!S.cur.ready}
+async function turn(text){
+ if(text){S.cur.msgs.push({role:"user",content:text});bubble("user",text)}
+ const w=bubble("assistant","Your coach is thinking\u2026",true);$("bSay").disabled=true;$("chips").innerHTML="";$("eBuild").textContent="";
+ try{const j=await api({action:"chat",messages:S.cur.msgs,draft:S.cur.draft,fresh:S.cur.fresh});
+  w.remove();S.cur.msgs.push({role:"assistant",content:j.message});bubble("assistant",j.message);
+  S.cur.draft=j.draft;S.cur.missing=j.missing||[];S.cur.notes=j.coachNotes||"";S.cur.ready=!!j.ready;renderDraft();
+  (j.suggestions||[]).forEach(s=>{const b=document.createElement("button");b.textContent=s;b.onclick=()=>turn(s);$("chips").appendChild(b)});
+  await save(false,true)}
+ catch(e){w.remove();$("eBuild").textContent=e.message;if(text){S.cur.msgs.pop()}}
+ finally{$("bSay").disabled=false}}
+$("bSay").onclick=()=>{const t=$("say").value.trim();if(!t)return;$("say").value="";turn(t)};
+$("say").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("bSay").click()}});
+async function save(send,quiet){
+ if(!S.cur.editable)return;
+ if(!quiet)$("eDraft").textContent="";
+ try{const j=await api({action:"save",claimId:S.cur.id,draft:S.cur.draft,transcript:S.cur.msgs,notes:S.cur.notes,missing:S.cur.missing,ready:!!send});
+  S.cur.id=j.claimId;store.set("chat:"+j.claimId,S.cur.msgs);
+  if(send){show("sSent")}else if(!quiet){$("eDraft").textContent="Saved."}}
+ catch(e){$("eDraft").textContent=e.message;if(e.data&&e.data.locked){S.cur.editable=false;$("lock").hidden=false}}}
+$("bSave").onclick=()=>save(false);
+$("bSend").onclick=()=>save(true);
+$("bEdit").onclick=()=>{
+ if($("edit").hidden){$("edit").innerHTML=EDIT.map(([k,l])=>"<label for='f_"+k+"'>"+l+"</label>"+(k==="statement"||k==="proof"?"<textarea id='f_"+k+"'></textarea>":"<input type='text' id='f_"+k+"'>")).join("")+"<p class='hint gap'>The area and label are set with your coach.</p>";
+  EDIT.forEach(([k])=>$("f_"+k).value=S.cur.draft[k]||"");$("edit").hidden=false;$("view").hidden=true;$("bEdit").textContent="Done editing"}
+ else{EDIT.forEach(([k])=>S.cur.draft[k]=$("f_"+k).value.trim());$("edit").hidden=true;$("view").hidden=false;$("bEdit").textContent="Edit myself";renderDraft();save(false)}};
+
+(function(){const t=store.get("claimToken");if(t&&t.token){S.token=t.token;S.me=t.me;api({action:"claims"}).then(j=>{S.claims=j.claims||[];renderList()}).catch(()=>show("sIn"))}})();
+</script>
+</body>
+</html>

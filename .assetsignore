@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+netlify
+src
+tests
+*.md
+*.toml
+*.jsonc
+package.json
+package-lock.json
+.assetsignore
+.gitignore
+.wrangler
+.dev.vars
