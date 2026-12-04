@@ -167,16 +167,18 @@ async function chat(accId, b) {
     method: "POST",
     headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
-      model: process.env.CLAIM_MODEL || "claude-sonnet-5-5", max_tokens: 1500,
-      system: [{ type: "text", text: await rules(), cache_control: { type: "ephemeral" } }, { type: "text", text: about }],
-      tools: [TOOL], tool_choice: { type: "tool", name: "coach_reply" }, messages: msgs,
+      model: process.env.CLAIM_MODEL || "claude-sonnet-5-5", max_tokens: 4000,
+      system: [{ type: "text", text: await rules(), cache_control: { type: "ephemeral" } }, { type: "text", text: about + "\n\nALWAYS answer by calling the coach_reply tool exactly once. Do not write any other text." }],
+      tools: [TOOL], tool_choice: { type: "auto" }, messages: msgs,
     }),
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { console.error("Anthropic", r.status, JSON.stringify(j)); return out(502, { error: "The claim coach is busy. Please try again in a minute." }); }
-  const use = (j.content || []).find((c) => c.type === "tool_use");
-  if (!use) return out(502, { error: "The claim coach didn't reply. Please try again." });
-  const x = use.input || {};
+  if (!r.ok) { console.error("Anthropic", r.status, JSON.stringify(j).slice(0, 500)); return out(502, { error: "The claim coach is busy. Please try again in a minute." }); }
+  const use = (j.content || []).find((c) => c.type === "tool_use" && c.name === "coach_reply");
+  const said = (j.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+  if (!use && !said) return out(502, { error: "The claim coach didn't reply. Please try again." });
+  // If the model answered in plain text instead of the tool, keep the draft as it was.
+  const x = use ? use.input || {} : { message: said, draft, missing: [], ready: false };
   const nd = cleanDraft(x.draft);
   if (nd.confirmerEmail && !EMAIL_RE.test(nd.confirmerEmail)) nd.confirmerEmail = "";
   return out(200, {
