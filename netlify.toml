@@ -1,8 +1,10 @@
 [build]
   publish = "."
   functions = "netlify/functions"
-  # Each production deploy costs 15 Netlify credits. Skip the deploy when a push changes only notes (.md files).
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)*.md'"
+  # The live site is on Cloudflare now. Netlify skips every build so no credits are used.
+  # The last Netlify deploy stays up as a fallback. To build on Netlify again, put back:
+  # ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)*.md'"
+  ignore = "exit 0"
 
 [functions]
   node_bundler = "esbuild"
