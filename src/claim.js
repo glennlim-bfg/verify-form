@@ -2,7 +2,7 @@
 // then chat with an AI coach that drafts one claim at a time into the Verified Claims table.
 // The coach's rules are NOT in this repo: they live in Airtable (Resources table, record below) and are read at runtime.
 import shared from "../netlify/functions/_shared.js";
-const { at, F, S, cleanUen, validUen, cleanMobile, validMobile, findAccount, getAccount, findAccountsByMobile, isEligible, findSignup, emailMatches } = shared;
+const { at, F, S, SIGNUPS, cleanUen, validUen, cleanMobile, validMobile, findAccount, getAccount, findAccountsByMobile, isEligible, findSignup, emailMatches } = shared;
 
 const RESOURCES = "tblPzZAMF1BG3eBm1", RULES_REC = "recMNXN3Gciqzi80N", RULES_FIELD = "fldiZJvrfZR9eq2wK";
 const CLAIMS = "tblE86sJXDmFuDHIL", ACC_CLAIMS = "fldO2jzswd80ke9PI";
@@ -114,6 +114,18 @@ async function member(accId) {
   };
 }
 
+async function accountFromSignupUen(uen, email) {
+  const f = `UPPER(SUBSTITUTE(SUBSTITUTE({UEN entered}," ",""),"-",""))="${uen}"`;
+  const q = new URLSearchParams({ filterByFormula: f, maxRecords: "5", returnFieldsByFieldId: "true" });
+  q.append("fields[]", S.account);
+  const j = await at(`${SIGNUPS}?${q}`);
+  for (const r of j.records || []) for (const id of r.fields[S.account] || []) {
+    const full = await getAccount(id);
+    if (full && emailMatches(full, email)) return full;
+  }
+  return null;
+}
+
 async function signin(b) {
   const email = clip(b.email, 160).toLowerCase();
   const NO = out(403, { error: "We couldn't sign you in. Use your company's registration number (UEN) or your mobile, and the email we have on file." });
@@ -124,6 +136,8 @@ async function signin(b) {
     if (!validUen(uen)) return out(400, { error: "Please check the registration number." });
     acc = await findAccount(uen);
     if (acc && !emailMatches(acc, email)) acc = null;
+    // Also accept the UEN the member typed on their Verified sign-up, which can differ from the one on file.
+    if (!acc) acc = await accountFromSignupUen(uen, email);
   } else if (validMobile(mob)) {
     const { accounts } = await findAccountsByMobile(mob);
     for (const a of accounts.filter(isEligible)) {
