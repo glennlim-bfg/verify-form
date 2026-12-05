@@ -30,6 +30,9 @@ export default {
     const url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, "");
 
+    // The AI course moved to join.bfg.sg/ai (5 Dec 2026).
+    if (path === "/ai" || path === "/ai.html") return Response.redirect("https://join.bfg.sg/ai" + url.search, 301);
+
     if (path === "/api/claim") {
       if (req.method !== "POST") return new Response(JSON.stringify({ error: "POST only" }), { status: 405, headers: HEADERS });
       if (await limited(env, "CLAIM_LIMIT", req, path)) return tooMany();

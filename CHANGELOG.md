@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.2 (5 Dec 2026)
+- The AI course sign-up moved to join.bfg.sg/ai. verify.bfg.sg/ai and /ai.html now send visitors there (permanent redirect). ai.html and /api/ai-signup are left in place but no longer reachable from the page.
+
 ## 2.0.0 (4 Dec 2026)
 - Moving to Cloudflare: one Worker (src/worker.js, wrangler.jsonc) serves the sign-up form, /ai and the new /claim page plus every /api route. Netlify keeps working as a fallback until the switch.
 - New Claim Builder at /claim (claim.html, src/claim.js): pilot members sign in with UEN or mobile plus their email on file, then an AI claim coach helps them draft one claim at a time. Drafts save to the Verified Claims table in Airtable; "Send to my claim coach" sets the status to Ready for coach. Claims the coach has picked up are locked.

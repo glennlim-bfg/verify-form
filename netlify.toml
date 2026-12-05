@@ -21,5 +21,5 @@
 
 [[redirects]]
   from = "/ai"
-  to = "/ai.html"
-  status = 200
+  to = "https://join.bfg.sg/ai"
+  status = 301
