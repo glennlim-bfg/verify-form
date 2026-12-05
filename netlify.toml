@@ -15,11 +15,6 @@
   status = 200
 
 [[redirects]]
-  from = "/api/ai-signup"
-  to = "/.netlify/functions/ai-signup"
-  status = 200
-
-[[redirects]]
   from = "/ai"
   to = "https://join.bfg.sg/ai"
   status = 301

@@ -1,6 +1,6 @@
 # Brands For Good Verified: verify.bfg.sg
 
-From 2.0.0 the site runs as a Cloudflare Worker (src/worker.js, config in wrangler.jsonc): sign-up form (index.html), AI course (/ai), Claim Builder (/claim) and the /api routes. The Netlify setup below stays as a fallback until the DNS switch.
+From 2.0.0 the site runs as a Cloudflare Worker (src/worker.js, config in wrangler.jsonc): sign-up form (index.html), Claim Builder (/claim) and the /api routes. The Netlify setup below stays as a fallback until the DNS switch.
 
 ## Cloudflare
 - Secrets (Worker > Settings > Variables and Secrets): AIRTABLE_TOKEN, ANTHROPIC_API_KEY. Optional: CLAIM_MODEL (default claude-sonnet-5-5), CLAIM_SECRET (signs member sessions).
@@ -10,7 +10,7 @@ From 2.0.0 the site runs as a Cloudflare Worker (src/worker.js, config in wrangl
 
 ## Netlify (fallback)
 
-Netlify project. Static page (index.html) plus functions that talk to Airtable: lookup and submit (netlify/functions/*.mjs, rate-limited, logic in netlify/lib/), load and ai-signup.
+Netlify project. Static page (index.html) plus functions that talk to Airtable: lookup and submit (netlify/functions/*.mjs, rate-limited, logic in netlify/lib/), load.
 
 ## Deploy
 1. Netlify > Add new site > Deploy manually > drag this folder in (or connect a repo).

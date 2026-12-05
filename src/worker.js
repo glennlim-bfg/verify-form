@@ -3,14 +3,12 @@
 import lookup from "../netlify/lib/lookup-handler.js";
 import submit from "../netlify/lib/submit-handler.js";
 import load from "../netlify/functions/load.js";
-import aiSignup from "../netlify/functions/ai-signup.js";
 import { handleClaim } from "./claim.js";
 
 const ROUTES = {
   "/api/lookup": { h: lookup.handler, limit: "LOOKUP_LIMIT" },
   "/api/submit": { h: submit.handler, limit: "SUBMIT_LIMIT" },
   "/api/load": { h: load.handler, limit: "SUBMIT_LIMIT" },
-  "/api/ai-signup": { h: aiSignup.handler, limit: "SUBMIT_LIMIT", postOnly: true },
 };
 const HEADERS = { "Content-Type": "application/json", "Cache-Control": "no-store" };
 const tooMany = () => new Response(JSON.stringify({ error: "Too many tries. Please wait a minute and try again." }), { status: 429, headers: HEADERS });
