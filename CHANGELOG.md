@@ -1,7 +1,13 @@
 # Changelog
 
-## 2.0.2 (7 Dec 2026)
+## 2.0.4 (7 Dec 2026)
 - One more place in Community giving (5 instead of 4), so 22 places in total.
+
+## 2.0.3 (5 Dec 2026)
+- Removed the old AI course page (ai.html) and its /api/ai-signup function. The /ai redirect to join.bfg.sg/ai stays.
+
+## 2.0.2 (5 Dec 2026)
+- The AI course sign-up moved to join.bfg.sg/ai. verify.bfg.sg/ai and /ai.html now send visitors there (permanent redirect). ai.html and /api/ai-signup are left in place but no longer reachable from the page.
 
 ## 2.0.0 (4 Dec 2026)
 - Moving to Cloudflare: one Worker (src/worker.js, wrangler.jsonc) serves the sign-up form, /ai and the new /claim page plus every /api route. Netlify keeps working as a fallback until the switch.
