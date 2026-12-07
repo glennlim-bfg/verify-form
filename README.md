@@ -20,7 +20,7 @@ Netlify project. Static page (index.html) plus functions that talk to Airtable: 
 4. Point bfg.sg/verify at the Netlify URL (redirect, or custom domain).
 
 ## Rules in the code
-- 21 places: 4 each in Inclusive business, Good jobs and skills and Community giving, 3 each in the other three areas, no flex places; closes 10 December 2026 23:59 SGT (edit CAPS / FLEX / FLEX_AUTO / CLOSES in netlify/functions/_shared.js).
+- 22 places: 4 each in Inclusive business and Good jobs and skills, 5 in Community giving, 3 each in the other three areas, no flex places; closes 10 December 2026 23:59 SGT (edit CAPS / FLEX / FLEX_AUTO / CLOSES in netlify/functions/_shared.js).
 - Active members only: eligible Status = Active, New, Secondary or At Risk (ELIGIBLE in _shared.js). Expired and Offline are turned away with a rejoin prompt.
 - Match found: row saved as Confirmed if its area has room, otherwise Waitlist. "Not sure yet" is saved as Needs review so the team can help choose an area. Not found: row saved as Needs review, which does not use a place.
 - One sign-up per account. A UEN lookup shows only company, brand and a masked email; a mobile lookup shows none of these.

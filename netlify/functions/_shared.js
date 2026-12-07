@@ -22,9 +22,9 @@ const C = { account: "fld0SELSISKfKoRVT", company: "fldYggVuwzyzVoKtg", status: 
 // Only current members can sign up. Everything except Expired and Offline counts as current.
 const ELIGIBLE = new Set(["Active", "New", "Secondary", "At Risk"]);
 const isEligible = (acc) => ELIGIBLE.has(acc.fields ? acc.fields[F.status] : acc.status);
-// Places by claim area, for a good mix (21 in total): 4 in each "people" area, 3 in each planet and product area.
+// Places by claim area, for a good mix (22 in total): 4 in Inclusive business and Good jobs, 5 in Community giving, 3 in each planet and product area.
 const CAPS = {
-  "Inclusive business": 4, "Good jobs and skills": 4, "Community giving": 4,
+  "Inclusive business": 4, "Good jobs and skills": 4, "Community giving": 5,
   "Carbon measured and reduced": 3, "Waste and circularity": 3, "Certified products": 3,
 };
 const FLEX = 0; // flex places taken by full areas or "Not sure yet"; 0 since 3 Dec 2026 (moved to the people areas)
